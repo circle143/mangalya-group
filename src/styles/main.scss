@@ -50,6 +50,10 @@
 
 	--overlay: hsla(0, 0%, 0%, 0.75);
 
+	// fonts
+	--font-heading: "Alice", serif;
+	--font-body: "Poppins", sans-serif;
+
 	// calander
 	--calander-now: #ddffdd;
 	--calander-now-hover: hsl(from var(--calander-now) h s calc(l + 5));
@@ -63,15 +67,25 @@
 }
 
 body {
-	font-family: "Satoshi";
+	font-family: var(--font-body);
 	font-optical-sizing: auto;
-
 	background-color: var(--white);
 	color: var(--text);
 }
 
 body:has(dialog[open]) {
 	overflow: hidden;
+}
+
+/* Global heading typography */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-family: var(--font-heading);
+	font-weight: 400;
 }
 
 .clash-display {
@@ -85,11 +99,11 @@ body:has(dialog[open]) {
 
 h2 {
 	font-weight: 600;
-
 	font-size: clamp(1.325rem, 2vi, 1.75rem);
 }
 
 .text {
+	font-family: var(--font-body);
 	font-size: clamp(1rem, 1.75vi, 1.5rem);
 }
 
@@ -104,12 +118,12 @@ h2 {
 	color: var(--whatsapp);
 	text-align: center;
 }
+
 dialog {
 	--_w: 30rem;
 	--_padding: 0;
 	outline: none;
 	border: none;
-
 	border-radius: 0.75rem;
 	box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
 
@@ -133,7 +147,6 @@ dialog {
 		height: auto;
 		object-fit: cover;
 		max-height: 30rem;
-
 		border-radius: 0.75rem;
 	}
 }

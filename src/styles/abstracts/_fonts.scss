@@ -1,20 +1,21 @@
+@import url("https://fonts.googleapis.com/css2?family=Alice&family=Poppins:wght@300;400;500;600;700&display=swap");
+
 @font-face {
-  font-family: "Satoshi";
-  src:
-    url("/fonts/Satoshi-Variable.woff2") format(woff2),
-    url("/fonts/Satoshi-Variable.woff") format(woff);
-  font-weight: 300 900;
-  font-display: swap;
-  font-style: normal;
+	font-family: "Satoshi";
+	src:
+		url("/fonts/Satoshi-Variable.woff2") format("woff2"),
+		url("/fonts/Satoshi-Variable.woff") format("woff");
+	font-weight: 300 900;
+	font-display: swap;
+	font-style: normal;
 }
 
 @font-face {
-  font-family: "Clash Display";
-  src:
-    local("Clash Display"),
-    url("/fonts/ClashDisplay-Semibold.woff2") format(woff2),
-    url("/fonts/ClashDisplay-Semibold.woff") format(woff);
-  // font-weight: 600;
-  font-display: swap;
-  font-style: normal;
+	font-family: "Clash Display";
+	src:
+		local("Clash Display"),
+		url("/fonts/ClashDisplay-Semibold.woff2") format("woff2"),
+		url("/fonts/ClashDisplay-Semibold.woff") format("woff");
+	font-display: swap;
+	font-style: normal;
 }
