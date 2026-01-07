@@ -1,30 +1,56 @@
 ---
 import { imageConfig } from "astro:assets";
 import styles from "./carousel.module.scss";
+import InfoForm, { Project, Title } from "../projects/info/info-form/info-form";
 
 interface Props {
-	images: string[];
+    images: string[];
 }
-
 const { images } = Astro.props;
+const modalId = "hero-modal-id";
 ---
-
 <div class={styles.hero}>
-	<div class={`embla ${styles.image}`}>
-		<div class={`embla-viewport ${styles.embla__viewport}`}>
-			<div class={styles.embla__container}>
-				{
-					images.map((item) => {
-						return (
-							<div class={styles.embla__slide}>
-								<img src={item} alt="" />
-							</div>
-						);
-					})
-				}
-			</div>
-		</div>
-	</div>
-</div>
+    <div class=`embla ${styles.image}`}>
+        <div class=`embla-viewport ${styles.embla__viewport}`}>
+            <div class={styles.embla__container}>
+                {
+                    images.map((item) => {
+                        return (
+                            <div class={styles.embla__slide}>
+                                <img src={item} alt="" />
+                            </div>
+                        );
+                    })
+                }
+            </div>
+        </div>
+    </div>
+    <div class=`container ${styles.content}`}>
+        <div class={styles.content__inner}>
+            <h1>Homes crafted for comfort.</h1>
+        </div>
+        <div class={styles.content__inner}>
+            <h1>Built for pride.</h1>
+        </div>
+        <div class={styles.content__inner}>
+            <p>Smart planning , green spaces and a lifestyle that feels upgraded - everyday</p>
+        </div>
+        <div class={styles.action}>
+            <button
+                data-type="button"
+                data-variant="primary"
+                class="modal-open-trigger"
+                data-modal-id={modalId}>ENQUIRE NOW</button>
+        </div>
+    </div>
 
+    <dialog id={modalId}>
+        <InfoForm
+            project={Project.mangalya}
+            title={Title.enquire}
+            modal={true}
+            client:load
+        />
+    </dialog>
+</div>
 <script src="../../scripts/carousel.ts"></script>

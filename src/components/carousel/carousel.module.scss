@@ -1,32 +1,56 @@
 @use "/src/styles/abstracts" as ab;
-
 .hero {
-	--_h: calc(100dvh - 7rem);
+  --_h: calc(100dvh - 7rem);
+  .image {
+    --slide-size: 100%;
+    img {
+      object-fit: cover;
+      object-position: top center;
+      width: calc(100 * var(--vw));
+      height: 100vh;
+    }
+    .embla__viewport {
+      overflow: hidden;
+      height: 100%;
+    }
+    .embla__container {
+      display: flex;
+      touch-action: pan-y pinch-zoom;
+      height: 100%;
+    }
+    .embla__slide {
+      transform: translate3d(0, 0, 0);
+      flex: 0 0 var(--slide-size);
+      min-width: 0;
+    }
+  }
+  .content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding-block: 2rem;
+    color: var(--white);
+    z-index: 1;
+    .content__inner {
+      display: grid;
+      gap: 1rem;
+      h1 {
+        font-size: 4rem;
+        font-weight: 600;
+      }
+      p {
+        font-size: 1.25rem;
+        width: clamp(20rem, 40%, 40rem);
+      }
+    }
+    .action {
+      margin-block-start: 1.5rem;
 
-	.image {
-		--slide-size: 100%;
-		// height: var(--_h);
-
-		img {
-			object-fit: cover;
-			width: calc(100 * var(--vw));
-			// height: var(--_h);
-		}
-
-		.embla__viewport {
-			overflow: hidden;
-			height: 100%;
-		}
-
-		.embla__container {
-			display: flex;
-			touch-action: pan-y pinch-zoom;
-			height: 100%;
-		}
-		.embla__slide {
-			transform: translate3d(0, 0, 0);
-			flex: 0 0 var(--slide-size);
-			min-width: 0;
-		}
-	}
+      button {
+        font-size: clamp(0.8rem, 1.2vi, 1.2rem);
+        border: 0.1em solid white;
+      }
+    }
+  }
 }
