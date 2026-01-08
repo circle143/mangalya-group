@@ -151,7 +151,6 @@
       margin: 0;
       padding: 0;
     }
-
     .links {
       position: fixed;
       inset: 0;
@@ -179,7 +178,9 @@
       bottom: 0em !important;
       // width: 100vw;
       height: 100vh;
-
+      @include ab.nav {
+        height: auto;
+      }
       // width: 100vh;
       // height: 100vh;
       p.link {
