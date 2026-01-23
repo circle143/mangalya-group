@@ -264,8 +264,11 @@ const modalId = "nav-modal-id";
 		const nav = document.getElementsByTagName("nav");
 		const navLinks = nav[0].querySelectorAll(".link");
 		const sublinks = nav[0].querySelectorAll(".sublink");
+		const navCheckbox = nav[0].querySelector<HTMLInputElement>("#nav");
 
 		const currentPath = window.location.pathname;
+		
+		// Set active states
 		navLinks.forEach((link) => {
 			const linkPath = link.getAttribute("data-path");
 			if (!linkPath) return;
@@ -282,6 +285,18 @@ const modalId = "nav-modal-id";
 			if (currentPath === linkPath) {
 				link.classList.add(styles.active);
 			}
+		});
+
+		// Close mobile menu when clicking on links
+		const allClickableLinks = nav[0].querySelectorAll("a.sublink");
+		
+		allClickableLinks.forEach((link) => {
+			link.addEventListener("click", () => {
+				// Close the mobile menu by unchecking the checkbox
+				if (navCheckbox) {
+					navCheckbox.checked = false;
+				}
+			});
 		});
 	});
 </script>
